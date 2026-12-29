@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Run SmartStay MIS (Java)",
+            "request": "launch",
+            "mainClass": "vn.ute.smartstay.App",
+            "encoding": "UTF-8",
+            "console": "integratedTerminal"
+        }
+    ]
+}

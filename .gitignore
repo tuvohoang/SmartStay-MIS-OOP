@@ -1,0 +1,31 @@
+# Visual Studio / C# (.NET Framework & .NET)
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+*.pdb
+*.nupkg
+*.snupkg
+packages/
+
+# Java build outputs
+*.class
+*.jar
+*.war
+*.ear
+target/
+out/
+
+# Generated runtime exports & logs
+Exports/
+*.log
+*.tmp
+
+# OS generated files
+Thumbs.db
+Desktop.ini
+.DS_Store

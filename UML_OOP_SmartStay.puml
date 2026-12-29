@@ -1,0 +1,184 @@
+@startuml UML_OOP_SmartStay
+' ============================================================================
+' SƠ ĐỒ KIẾN TRÚC LỚP OOP & DESIGN PATTERNS — SMARTSTAY MIS
+' 4 Tính chất OOP • Strategy • Polymorphic Payment • Repository • State Machine
+' ============================================================================
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam backgroundColor #F8FAFC
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+
+title SƠ ĐỒ KIẾN TRÚC OOP & DESIGN PATTERNS — SMARTSTAY MIS
+
+package "1. Domain — Kế thừa TPH & Đa hình" #F0FDF4 {
+    abstract class "Entity<TId>" as Entity {
+        + Id : TId <<get>>
+        + Equals(obj) : bool
+        + GetHashCode() : int
+    }
+
+    abstract class KhachHang {
+        - hoTen : string
+        - cccdPassport : string
+        - soDienThoai : string
+        + LoaiKhach : string <<Discriminator>>
+        --
+        + {abstract} TinhTyLeGiam(soDem : int, soPhong : int) : decimal
+        + {abstract} TinhTyLeCocYeuCau() : decimal
+        + MoTaHangKhach() : string
+    }
+
+    class KhachVangLai {
+        + TinhTyLeGiam(soDem, soPhong) : decimal
+        + TinhTyLeCocYeuCau() : decimal
+    }
+
+    class KhachThanhVien {
+        + HangThe : HangTheEnum
+        + TinhTyLeGiam(soDem, soPhong) : decimal
+        + TinhTyLeCocYeuCau() : decimal
+    }
+
+    class KhachDoanhNghiep {
+        + MaSoThueDN : string
+        + TyLeChietKhauHD : decimal
+        + TinhTyLeGiam(soDem, soPhong) : decimal
+        + TinhTyLeCocYeuCau() : decimal
+    }
+
+    class "Result<T>" as Result <<value object>> {
+        + IsSuccess : bool
+        + Value : T?
+        + Error : string?
+        + {static} Ok(value : T) : Result<T>
+        + {static} Fail(error : string) : Result<T>
+    }
+
+    Entity <|-- KhachHang
+    KhachHang <|-- KhachVangLai
+    KhachHang <|-- KhachThanhVien
+    KhachHang <|-- KhachDoanhNghiep
+}
+
+package "2. Domain — Aggregate Root & State Machine" #FAF5FF {
+    enum TrangThaiDP {
+        MOI_TAO
+        DA_XAC_NHAN
+        DANG_LUU_TRU
+        HOAN_TAT
+        DA_HUY
+    }
+
+    interface IBillable {
+        + TinhTongPhaiThu() : decimal
+        + TinhDaThu() : decimal
+        + TinhConPhaiThu() : decimal
+    }
+
+    interface ICancellable {
+        + CoTheHuy() : bool
+        + HuyDatPhong(lyDo : string) : Result<bool>
+    }
+
+    class DatPhong {
+        - _chiTietPhongs : List<ChiTietDatPhong>
+        - _phieuThus : List<PhieuThu>
+        + TrangThaiDP : TrangThaiDP
+        + TyLeGiamGiaChot : decimal
+        + <<event>> TrangThaiChanged
+        --
+        + ThemPhong(phong, soKhach, strategy) : Result<ChiTietDatPhong>
+        + XacNhanDatCoc(phieu : PhieuThu) : Result<bool>
+        + NhanPhongCheckIn(thoiDiem) : Result<bool>
+        + QuyetToanTraPhong() : Result<bool>
+        + HuyDatPhong(lyDo : string) : Result<bool>
+    }
+
+    class ChiTietDatPhong {
+        + SoPhong : string
+        + DonGiaDemChot : decimal
+        + DiemDanhGia : decimal?
+        + GhiNhanDichVu(dv, soLuong) : Result<SuDungDichVu>
+        + ChamDiem(diem : decimal) : Result<bool>
+    }
+
+    class SuDungDichVu {
+        + MaDV : string
+        + SoLuong : int
+        + DonGiaChot : decimal
+        + ThanhTien() : decimal
+    }
+
+    class PhieuThu {
+        + SoPhieu : string
+        + SoTien : decimal
+        + LoaiPhieu : LoaiPhieuEnum
+        + PhuongThuc : PhuongThucEnum
+    }
+
+    IBillable <|.. DatPhong
+    ICancellable <|.. DatPhong
+    DatPhong --> TrangThaiDP
+    DatPhong *-- "1..*" ChiTietDatPhong
+    DatPhong *-- "0..*" PhieuThu
+    ChiTietDatPhong *-- "0..*" SuDungDichVu
+    DatPhong --> "1" KhachHang
+}
+
+package "3. Strategies, Repository & Services" #EFF6FF {
+    interface IChinhSachGiaPhong <<Strategy>> {
+        + TinhDonGiaDem(giaGoc : decimal, nhan : Date, tra : Date) : decimal
+    }
+    class GiaNgayThuongStrategy
+    class GiaMuaCaoDiemStrategy
+
+    abstract class PhuongThucThanhToan <<Polymorphic>> {
+        + {abstract} XacThucVaThu(soTien : decimal) : Result<PhieuThu>
+    }
+    class TienMatPayment
+    class TheNganHangPayment
+    class ChuyenKhoanQRPayment
+
+    interface "IRepository<T, TId>" as IRepository {
+        + GetById(id : TId) : T?
+        + GetAll() : IEnumerable<T>
+        + Add(entity : T) : void
+    }
+    class "SmartStayDataContext (.dbml)" as DbContext <<C# LINQ to SQL>>
+    class "InMemorySmartStayStore" as MemStore <<Java Stream>>
+
+    class BookingService {
+        + KiemTraPhongTrong(soPhong, tuNgay, denNgay) : bool
+        + TaoDatPhong(maKH, dsPhong, tuNgay, denNgay, policy) : Result<DatPhong>
+        + ThuTien(maDP, maNV, soTien, loaiPhieu, payment) : Result<PhieuThu>
+    }
+
+    class SmartStayReportQueries {
+        + Q01_DonNhanThang10()
+        + Q02_TimPhongTrong(tuNgay, denNgay)
+        + Q16_DoiSoatCongNo()
+        + Q26_TopPhongMoiHangDongHang()
+        + Q29_KhachDaO_TatCaHangPhong()
+        + ... (Đủ 30 truy vấn LINQ / Stream)
+    }
+
+    IChinhSachGiaPhong <|.. GiaNgayThuongStrategy
+    IChinhSachGiaPhong <|.. GiaMuaCaoDiemStrategy
+    PhuongThucThanhToan <|-- TienMatPayment
+    PhuongThucThanhToan <|-- TheNganHangPayment
+    PhuongThucThanhToan <|-- ChuyenKhoanQRPayment
+    IRepository <|.. DbContext
+    IRepository <|.. MemStore
+    BookingService ..> IRepository
+    BookingService ..> IChinhSachGiaPhong
+    BookingService ..> PhuongThucThanhToan
+    BookingService ..> DatPhong
+    BookingService ..> Result
+    SmartStayReportQueries ..> IRepository
+}
+
+@enduml

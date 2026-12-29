@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 780" width="1440" height="780" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="112%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <!-- Hollow triangle for Inheritance / Realization -->
+    <marker id="inheritArrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M 1 1 L 11 6 L 1 11 Z" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+    </marker>
+    <!-- Open arrow for Dependency / Association -->
+    <marker id="depArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <rect width="1440" height="780" rx="12" fill="#f8fafc"/>
+  <text x="720" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">
+    KIẾN TRÚC OOP &amp; DESIGN PATTERNS — SMARTSTAY MIS (4 TÍNH CHẤT OOP • STRATEGY • REPOSITORY • STATE MACHINE)
+  </text>
+
+  <!-- Layer swimlanes -->
+  <rect x="20" y="54" width="465" height="706" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-dasharray="5,4"/>
+  <text x="252" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">1. TRỪU TƯỢNG HÓA, KẾ THỪA &amp; ĐA HÌNH (TPH HIERARCHY)</text>
+
+  <rect x="500" y="54" width="450" height="706" rx="10" fill="#faf5ff" stroke="#d8b4fe" stroke-dasharray="5,4"/>
+  <text x="725" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#6b21a8">2. ĐÓNG GÓI AGGREGATE &amp; STATE MACHINE (CORE DOMAIN)</text>
+
+  <rect x="965" y="54" width="455" height="706" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-dasharray="5,4"/>
+  <text x="1192" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">3. INTERFACE, STRATEGY, REPOSITORY &amp; QUERY ENGINE</text>
+
+  <!-- ==================== BOXES IN LANE 1 (OOP INHERITANCE) ==================== -->
+
+  <!-- Abstract Entity -->
+  <g transform="translate(135, 92)" filter="url(#shadow)">
+    <rect width="235" height="74" rx="6" fill="#ffffff" stroke="#15803d" stroke-width="1.8"/>
+    <rect width="235" height="26" rx="6" fill="#15803d"/>
+    <text x="117.5" y="18" text-anchor="middle" font-size="12" font-style="italic" font-weight="700" fill="#ffffff">&lt;&lt;abstract&gt;&gt; Entity&lt;TId&gt;</text>
+    <text x="12" y="45" font-size="11.5" fill="#1e293b">+ Id : TId { get; }</text>
+    <text x="12" y="63" font-size="11.5" fill="#1e293b">+ Equals() / GetHashCode()</text>
+  </g>
+
+  <!-- Abstract KhachHang -->
+  <g transform="translate(95, 205)" filter="url(#shadow)">
+    <rect width="315" height="122" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+    <rect width="315" height="28" rx="6" fill="#0f766e"/>
+    <text x="157.5" y="19" text-anchor="middle" font-size="12.5" font-style="italic" font-weight="700" fill="#ffffff">&lt;&lt;abstract&gt;&gt; KhachHang : Entity&lt;string&gt;</text>
+    <text x="12" y="48" font-size="11.5" fill="#1e293b">- hoTen, cccdPassport, soDienThoai : string</text>
+    <line x1="0" y1="58" x2="315" y2="58" stroke="#e2e8f0"/>
+    <text x="12" y="76" font-size="11.5" font-style="italic" font-weight="700" fill="#0f766e">+ TinhTyLeGiam(ctx : BookingContext) : decimal*</text>
+    <text x="12" y="95" font-size="11.5" font-style="italic" fill="#0f766e">+ TinhTyLeCocYeuCau() : decimal*</text>
+    <text x="12" y="113" font-size="11.5" fill="#475569">+ MoTaHangKhach() : string (virtual)</text>
+  </g>
+
+  <!-- 3 Concrete Subclasses -->
+  <g transform="translate(35, 385)" filter="url(#shadow)">
+    <rect width="135" height="106" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+    <rect width="135" height="25" rx="6" fill="#115e59"/>
+    <text x="67.5" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">KhachVangLai</text>
+    <text x="8" y="44" font-size="10.5" fill="#475569">DISC = 'STANDARD'</text>
+    <line x1="0" y1="52" x2="135" y2="52" stroke="#e2e8f0"/>
+    <text x="8" y="69" font-size="10.5" fill="#1e293b">+ Giam: 0% (&lt;5 đêm)</text>
+    <text x="8" y="84" font-size="10.5" fill="#1e293b">  3% (&gt;=5 đêm)</text>
+    <text x="8" y="99" font-size="10.5" fill="#1e293b">+ Cọc: 30%</text>
+  </g>
+
+  <g transform="translate(182, 385)" filter="url(#shadow)">
+    <rect width="142" height="106" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+    <rect width="142" height="25" rx="6" fill="#115e59"/>
+    <text x="71" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">KhachThanhVien</text>
+    <text x="8" y="44" font-size="10.5" fill="#475569">+ HangThe : TierEnum</text>
+    <line x1="0" y1="52" x2="142" y2="52" stroke="#e2e8f0"/>
+    <text x="8" y="69" font-size="10.5" fill="#1e293b">+ Silver 5% | Gold 10%</text>
+    <text x="8" y="84" font-size="10.5" fill="#1e293b">  Platinum 15%</text>
+    <text x="8" y="99" font-size="10.5" fill="#1e293b">+ Cọc: 15% (miễn Plat)</text>
+  </g>
+
+  <g transform="translate(336, 385)" filter="url(#shadow)">
+    <rect width="138" height="106" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+    <rect width="138" height="25" rx="6" fill="#115e59"/>
+    <text x="69" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">KhachDoanhNghiep</text>
+    <text x="8" y="44" font-size="10.5" fill="#475569">+ MaSoThue, TyLeHD</text>
+    <line x1="0" y1="52" x2="138" y2="52" stroke="#e2e8f0"/>
+    <text x="8" y="69" font-size="10.5" fill="#1e293b">+ Giảm theo HĐ ký</text>
+    <text x="8" y="84" font-size="10.5" fill="#1e293b">  (+2% nếu &gt;=3 phòng)</text>
+    <text x="8" y="99" font-size="10.5" fill="#1e293b">+ Cọc: 20% công nợ</text>
+  </g>
+
+  <!-- Abstract PaymentMethod -->
+  <g transform="translate(55, 535)" filter="url(#shadow)">
+    <rect width="395" height="96" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.8"/>
+    <rect width="395" height="26" rx="6" fill="#b45309"/>
+    <text x="197.5" y="18" text-anchor="middle" font-size="12" font-style="italic" font-weight="700" fill="#ffffff">&lt;&lt;abstract&gt;&gt; PhuongThucThanhToan (Polymorphic Payment)</text>
+    <text x="12" y="46" font-size="11.5" font-style="italic" font-weight="700" fill="#b45309">+ XacThucVaThu(soTien : decimal) : Result&lt;PhieuThu&gt;*</text>
+    <text x="12" y="66" font-size="11" fill="#334155">Các lớp con: TienMatPayment | TheNganHangPayment | ChuyenKhoanQRPayment</text>
+    <text x="12" y="84" font-size="10.5" font-style="italic" fill="#64748b">(Đa hình kiểm tra hạn mức, phí giao dịch và sinh mã tham chiếu phiếu thu)</text>
+  </g>
+
+  <!-- Result<T> Value Object -->
+  <g transform="translate(95, 658)" filter="url(#shadow)">
+    <rect width="315" height="80" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+    <rect width="315" height="24" rx="6" fill="#475569"/>
+    <text x="157.5" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">&lt;&lt;readonly struct / final&gt;&gt; Result&lt;T&gt;</text>
+    <text x="12" y="43" font-size="11" fill="#1e293b">+ IsSuccess : bool | + Value : T? | + Error : string?</text>
+    <text x="12" y="63" font-size="11" fill="#1e293b">+ Ok(val) / Fail(err) — xử lý lỗi nghiệp vụ sạch, không lạm dụng throw</text>
+  </g>
+
+  <!-- Inheritance arrows Lane 1 -->
+  <line x1="252" y1="205" x2="252" y2="168" stroke="#334155" stroke-width="1.8" marker-end="url(#inheritArrow)"/>
+  <path d="M 102 385 L 102 356 L 252 356 L 252 329" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#inheritArrow)"/>
+  <path d="M 252 385 L 252 329" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#inheritArrow)"/>
+  <path d="M 405 385 L 405 356 L 252 356" fill="none" stroke="#334155" stroke-width="1.8"/>
+
+  <!-- ==================== BOXES IN LANE 2 (AGGREGATE & STATE MACHINE) ==================== -->
+
+  <!-- DatPhong Aggregate Root -->
+  <g transform="translate(525, 95)" filter="url(#shadow)">
+    <rect width="400" height="240" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+    <rect width="400" height="28" rx="6" fill="#7c3aed"/>
+    <text x="200" y="19" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">DatPhong (Aggregate Root) : IBillable, ICancellable</text>
+    <text x="12" y="47" font-size="11.5" fill="#1e293b">- _chiTietPhongs : List&lt;ChiTietDatPhong&gt; (trả ra IReadOnlyList)</text>
+    <text x="12" y="65" font-size="11.5" fill="#1e293b">- _phieuThus : List&lt;PhieuThu&gt; (trả ra IReadOnlyList)</text>
+    <text x="12" y="83" font-size="11.5" font-weight="600" fill="#6d28d9">+ event TrangThaiChanged : EventHandler&lt;BookingStatusEventArgs&gt;</text>
+    <line x1="0" y1="93" x2="400" y2="93" stroke="#e2e8f0"/>
+    <text x="12" y="112" font-size="11.5" fill="#1e293b">+ ThemPhong(phong, soKhach, policy) : Result  [chỉ khi MOI_TAO]</text>
+    <text x="12" y="131" font-size="11.5" fill="#1e293b">+ XacNhanDatCoc(phieuThu) : Result            [MOI_TAO -&gt; DA_XAC_NHAN]</text>
+    <text x="12" y="150" font-size="11.5" fill="#1e293b">+ NhanPhongCheckIn(thoiDiem) : Result         [DA_XAC_NHAN -&gt; DANG_LUU_TRU]</text>
+    <text x="12" y="169" font-size="11.5" fill="#1e293b">+ QuyetToanTraPhong() : Result                [khi ConPhaiThu == 0 -&gt; HOAN_TAT]</text>
+    <text x="12" y="188" font-size="11.5" fill="#1e293b">+ HuyDatPhong(lyDo) : Result                  [chặn hủy nếu đã HOAN_TAT]</text>
+    <text x="12" y="207" font-size="11.5" font-weight="700" fill="#0f766e">+ TinhTongTienPhong() / TinhTongDichVu() / TinhConPhaiThu()</text>
+    <text x="12" y="226" font-size="10.5" font-style="italic" fill="#64748b">(Đóng gói bất biến: không cho sửa danh sách phòng hoặc xóa phiếu từ bên ngoài)</text>
+  </g>
+
+  <!-- ChiTietDatPhong & SuDungDichVu Composition -->
+  <g transform="translate(525, 375)" filter="url(#shadow)">
+    <rect width="190" height="130" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+    <rect width="190" height="25" rx="6" fill="#6d28d9"/>
+    <text x="95" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">ChiTietDatPhong</text>
+    <text x="10" y="43" font-size="11" fill="#1e293b">+ SoPhong : string</text>
+    <text x="10" y="61" font-size="11" fill="#1e293b">+ DonGiaDemChot : decimal</text>
+    <text x="10" y="79" font-size="11" fill="#1e293b">+ DiemDanhGia : decimal?</text>
+    <line x1="0" y1="88" x2="190" y2="88" stroke="#e2e8f0"/>
+    <text x="10" y="106" font-size="10.5" fill="#6d28d9">+ GhiNhanDichVu(dv, sl)</text>
+    <text x="10" y="121" font-size="10.5" fill="#6d28d9">+ ChamDiem(diem 1..10)</text>
+  </g>
+
+  <g transform="translate(735, 375)" filter="url(#shadow)">
+    <rect width="190" height="130" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="1.6"/>
+    <rect width="190" height="25" rx="6" fill="#b45309"/>
+    <text x="95" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">SuDungDichVu</text>
+    <text x="10" y="43" font-size="11" fill="#1e293b">+ MaDV : string</text>
+    <text x="10" y="61" font-size="11" fill="#1e293b">+ SoLuong : int (&gt;0)</text>
+    <text x="10" y="79" font-size="11" fill="#1e293b">+ DonGiaChot : decimal</text>
+    <line x1="0" y1="88" x2="190" y2="88" stroke="#e2e8f0"/>
+    <text x="10" y="108" font-size="11" font-weight="700" fill="#b45309">+ ThanhTien =&gt; SL * GiaChot</text>
+  </g>
+
+  <!-- State Machine Visual Box -->
+  <g transform="translate(525, 538)" filter="url(#shadow)">
+    <rect width="400" height="200" rx="6" fill="#ffffff" stroke="#6d28d9" stroke-width="1.6"/>
+    <rect width="400" height="26" rx="6" fill="#581c87"/>
+    <text x="200" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">State Machine: Vòng đời TrangThaiDP (Bảo vệ Invariant)</text>
+
+    <rect x="16" y="46" width="84" height="30" rx="15" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="58" y="65" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b21b6">MOI_TAO</text>
+
+    <line x1="100" y1="61" x2="132" y2="61" stroke="#475569" stroke-width="1.5" marker-end="url(#depArrow)"/>
+    <rect x="134" y="46" width="102" height="30" rx="15" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="185" y="65" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e40af">DA_XAC_NHAN</text>
+
+    <line x1="236" y1="61" x2="268" y2="61" stroke="#475569" stroke-width="1.5" marker-end="url(#depArrow)"/>
+    <rect x="270" y="46" width="114" height="30" rx="15" fill="#fef3c7" stroke="#d97706"/>
+    <text x="327" y="65" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">DANG_LUU_TRU</text>
+
+    <line x1="327" y1="76" x2="327" y2="112" stroke="#475569" stroke-width="1.5" marker-end="url(#depArrow)"/>
+    <rect x="270" y="114" width="114" height="30" rx="15" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="327" y="133" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">HOAN_TAT</text>
+
+    <path d="M 58 76 L 58 129 L 132 129" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#depArrow)"/>
+    <line x1="185" y1="76" x2="185" y2="112" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#depArrow)"/>
+    <rect x="134" y="114" width="102" height="30" rx="15" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="185" y="133" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b91c1c">DA_HUY</text>
+
+    <text x="16" y="168" font-size="10.5" fill="#334155">• Chỉ thêm/xóa phòng khi MOI_TAO; chỉ phát sinh dịch vụ khi DANG_LUU_TRU.</text>
+    <text x="16" y="185" font-size="10.5" fill="#334155">• Chỉ chuyển HOAN_TAT khi ConPhaiThu == 0; chỉ chấm DiemDanhGia khi HOAN_TAT.</text>
+  </g>
+
+  <!-- Composition diamonds Lane 2 -->
+  <line x1="620" y1="335" x2="620" y2="373" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#depArrow)"/>
+  <line x1="715" y1="440" x2="733" y2="440" stroke="#b45309" stroke-width="1.8" marker-end="url(#depArrow)"/>
+
+  <!-- ==================== BOXES IN LANE 3 (INTERFACES, SERVICES, QUERIES) ==================== -->
+
+  <!-- Capability & Strategy Interfaces -->
+  <g transform="translate(985, 95)" filter="url(#shadow)">
+    <rect width="415" height="142" rx="6" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+    <rect width="415" height="26" rx="6" fill="#1d4ed8"/>
+    <text x="207.5" y="18" text-anchor="middle" font-size="12" font-style="italic" font-weight="700" fill="#ffffff">&lt;&lt;interface&gt;&gt; Capability &amp; Strategy Contracts</text>
+    <text x="12" y="46" font-size="11.5" font-weight="700" fill="#1e3a8a">• IChinhSachGiaPhong (Pricing Strategy Pattern):</text>
+    <text x="20" y="64" font-size="11" fill="#334155">+ TinhDonGiaDem(giaGoc, ngayNhan, ngayTra) — GiaNgayThuong | GiaMuaCaoDiem (+20%)</text>
+    <text x="12" y="88" font-size="11.5" font-weight="700" fill="#1e3a8a">• IBillable &amp; ICancellable (Domain Capability Interfaces):</text>
+    <text x="20" y="106" font-size="11" fill="#334155">+ TinhTongPhaiThu(), TinhDaThu(), TinhConPhaiThu() | + CoTheHuy(), Huy(lyDo)</text>
+    <text x="20" y="126" font-size="10.5" font-style="italic" fill="#64748b">Đảm bảo nguyên lý Open/Closed (OCP): thêm mùa lễ/chính sách mới không sửa lớp cũ</text>
+  </g>
+
+  <!-- Repository Abstraction -->
+  <g transform="translate(985, 265)" filter="url(#shadow)">
+    <rect width="415" height="132" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+    <rect width="415" height="26" rx="6" fill="#0284c7"/>
+    <text x="207.5" y="18" text-anchor="middle" font-size="12" font-style="italic" font-weight="700" fill="#ffffff">&lt;&lt;interface&gt;&gt; IRepository&lt;T, TId&gt; &amp; Data Access</text>
+    <text x="12" y="46" font-size="11.5" fill="#1e293b">+ GetById(id) | + GetAll() | + Add(entity) | + SaveChanges()</text>
+    <line x1="0" y1="56" x2="415" y2="56" stroke="#e2e8f0"/>
+    <text x="12" y="76" font-size="11" font-weight="700" fill="#0369a1">1. C# Implementation: SmartStayDataContext (.dbml LINQ to SQL)</text>
+    <text x="20" y="94" font-size="10.5" fill="#334155">Ánh xạ trực tiếp SQL Server + [InheritanceMapping] cho KhachHang TPH.</text>
+    <text x="12" y="114" font-size="11" font-weight="700" fill="#0369a1">2. Java Implementation: InMemorySmartStayStore (9/10 List&lt;T&gt; / JDBC)</text>
+  </g>
+
+  <!-- Application Services -->
+  <g transform="translate(985, 425)" filter="url(#shadow)">
+    <rect width="415" height="135" rx="6" fill="#ffffff" stroke="#1e40af" stroke-width="1.8"/>
+    <rect width="415" height="26" rx="6" fill="#1e40af"/>
+    <text x="207.5" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">BookingService &amp; BillingService (Domain Orchestration)</text>
+    <text x="12" y="46" font-size="11" fill="#1e293b">+ KiemTraPhongTrong(soPhong, tuNgay, denNgay) : bool</text>
+    <text x="20" y="63" font-size="10.5" font-style="italic" fill="#64748b">Chặn trùng lịch bằng quy tắc giao khoảng: (NhanA &lt; TraB) &amp;&amp; (NhanB &lt; TraA)</text>
+    <text x="12" y="84" font-size="11" fill="#1e293b">+ TaoDatPhong(maKH, dsPhong, tuNgay, denNgay, pricingStrategy) : Result&lt;DatPhong&gt;</text>
+    <text x="12" y="104" font-size="11" fill="#1e293b">+ ThuTien(maDP, maNV, soTien, loaiPhieu, paymentMethod) : Result&lt;PhieuThu&gt;</text>
+    <text x="12" y="124" font-size="11" fill="#1e293b">+ TraPhongVaQuyetToan(maDP, thoiDiemOut) : Result</text>
+  </g>
+
+  <!-- Dual Query & Analytics Engine -->
+  <g transform="translate(985, 588)" filter="url(#shadow)">
+    <rect width="415" height="150" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <rect width="415" height="26" rx="6" fill="#0f172a"/>
+    <text x="207.5" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">SmartStayReportQueries (30 Truy vấn LINQ &amp; Java Stream)</text>
+    <text x="12" y="46" font-size="11" fill="#1e293b">• Nhóm 1 (Q01–Q05): Phòng trống giao khoảng ngày, lọc &amp; nối đa bảng 4 cấp</text>
+    <text x="12" y="65" font-size="11" fill="#1e293b">• Nhóm 2 (Q06–Q10): Anti-join (phòng/DV/khách/đơn chưa phát sinh giao dịch)</text>
+    <text x="12" y="84" font-size="11" fill="#1e293b">• Nhóm 3 (Q11–Q15): Left-join giữ 0, COUNT(DISTINCT), quá tải &amp; trả trễ 12h</text>
+    <text x="12" y="103" font-size="11" fill="#1e293b">• Nhóm 4 (Q16–Q20): Công nợ đa nhánh, thiếu cọc, doanh thu Năm–Tháng &amp; tỷ trọng</text>
+    <text x="12" y="122" font-size="11" fill="#1e293b">• Nhóm 5 (Q21–Q25): Doanh thu TPH, giá mùa cao điểm, ĐTB NULL-safe, &gt;= TB</text>
+    <text x="12" y="141" font-size="11" font-weight="700" fill="#7c3aed">• Nhóm 6 (Q26–Q30): Top-N đồng hạng, Phép chia quan hệ (TẤT CẢ hạng), Đa vai trò</text>
+  </g>
+
+  <!-- Cross-lane connectors -->
+  <line x1="410" y1="265" x2="523" y2="210" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#depArrow)"/>
+  <line x1="925" y1="165" x2="983" y2="165" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#depArrow)"/>
+  <line x1="985" y1="490" x2="927" y2="275" stroke="#475569" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#depArrow)"/>
+</svg>

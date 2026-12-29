@@ -1,0 +1,162 @@
+@startuml ERD_SmartStay
+' ============================================================================
+' LƯỢC ĐỒ ERD — HỆ THỐNG QUẢN LÝ KHÁCH SẠN & LƯU TRÚ SMARTSTAY MIS
+' 10 Thực thể chuẩn 3NF • 10 Mối liên kết 1 — 0..N (Crow's Foot)
+' ============================================================================
+
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam backgroundColor #F8FAFC
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+
+skinparam entity {
+    BackgroundColor #FFFFFF
+    BorderColor #334155
+    ArrowColor #475569
+    HeaderBackgroundColor #1E40AF
+    FontColor #0F172A
+}
+
+skinparam entity<<Catalog>> {
+    BorderColor #1E40AF
+    HeaderBackgroundColor #1E40AF
+}
+skinparam entity<<Actor>> {
+    BorderColor #0F766E
+    HeaderBackgroundColor #0F766E
+}
+skinparam entity<<Booking>> {
+    BorderColor #7C3AED
+    HeaderBackgroundColor #7C3AED
+}
+skinparam entity<<Finance>> {
+    BorderColor #B45309
+    HeaderBackgroundColor #B45309
+}
+
+title LƯỢC ĐỒ ERD — HỆ THỐNG QUẢN LÝ KHÁCH SẠN SMARTSTAY MIS (10 BẢNG • CHUẨN 3NF)
+
+' ==================== 1. DANH MỤC PHÒNG & DỊCH VỤ ====================
+entity "HangPhong" as HangPhong <<Catalog>> {
+    * **MaHang** : VARCHAR(10) <<PK>>
+    --
+    * TenHang : NVARCHAR(80) <<UQ>>
+    * DonGiaDemNiemYet : DECIMAL(18,0)
+    * SucChuaToiDa : INT
+}
+
+entity "Phong" as Phong <<Catalog>> {
+    * **SoPhong** : VARCHAR(10) <<PK>>
+    --
+    * Tang : INT
+    * MaHang : VARCHAR(10) <<FK>>
+    * TrangThaiPhong : VARCHAR(20)
+}
+
+entity "NhomDichVu" as NhomDichVu <<Catalog>> {
+    * **MaNhomDV** : VARCHAR(10) <<PK>>
+    --
+    * TenNhomDV : NVARCHAR(80) <<UQ>>
+}
+
+entity "DichVu" as DichVu <<Catalog>> {
+    * **MaDV** : VARCHAR(10) <<PK>>
+    --
+    * TenDV : NVARCHAR(100)
+    * DonViTinh : NVARCHAR(20)
+    * DonGiaNiemYet : DECIMAL(18,0)
+    * MaNhomDV : VARCHAR(10) <<FK>>
+}
+
+' ==================== 2. KHÁCH HÀNG (TPH) & NHÂN SỰ ====================
+entity "KhachHang" as KhachHang <<Actor>> {
+    * **MaKH** : VARCHAR(10) <<PK>>
+    --
+    * HoTen : NVARCHAR(100)
+    * CCCD_Passport : VARCHAR(20) <<UQ>>
+    * SoDienThoai : VARCHAR(15)
+    * LoaiKhach : VARCHAR(15) <<DISC>>
+    HangThe : VARCHAR(15) <<NULL>>
+    MaSoThueDN : VARCHAR(20) <<NULL>>
+    TyLeChietKhauHD : DECIMAL(4,2) <<NULL>>
+}
+
+entity "NhanVien" as NhanVien <<Actor>> {
+    * **MaNV** : VARCHAR(10) <<PK>>
+    --
+    * HoTen : NVARCHAR(100)
+    * VaiTro : VARCHAR(20)
+    * DangLamViec : BIT
+}
+
+' ==================== 3. HỢP ĐỒNG LƯU TRÚ (MASTER - DETAIL) ====================
+entity "DatPhong" as DatPhong <<Booking>> {
+    * **MaDP** : VARCHAR(12) <<PK>>
+    --
+    * MaKH : VARCHAR(10) <<FK>>
+    * MaNVTao : VARCHAR(10) <<FK>>
+    * NgayTao : DATETIME2(0)
+    * NgayNhanDuKien : DATE
+    * NgayTraDuKien : DATE
+    * TienCocYeuCau : DECIMAL(18,0)
+    * TyLeGiamGiaChot : DECIMAL(5,2)
+    * TrangThaiDP : VARCHAR(20)
+}
+
+entity "ChiTietDatPhong" as ChiTietDatPhong <<Booking>> {
+    * **MaCTDP** : VARCHAR(12) <<PK>>
+    --
+    * MaDP : VARCHAR(12) <<FK, UQ>>
+    * SoPhong : VARCHAR(10) <<FK, UQ>>
+    * SoKhach : INT
+    * DonGiaDemChot : DECIMAL(18,0)
+    ThoiDiemCheckIn : DATETIME2(0) <<NULL>>
+    ThoiDiemCheckOut : DATETIME2(0) <<NULL>>
+    DiemDanhGia : DECIMAL(3,1) <<NULL>>
+}
+
+' ==================== 4. TIÊU DÙNG DỊCH VỤ & TÀI CHÍNH ====================
+entity "SuDungDichVu" as SuDungDichVu <<Finance>> {
+    * **MaSD** : VARCHAR(12) <<PK>>
+    --
+    * MaCTDP : VARCHAR(12) <<FK>>
+    * MaDV : VARCHAR(10) <<FK>>
+    * ThoiDiemSuDung : DATETIME2(0)
+    * SoLuong : INT
+    * DonGiaChot : DECIMAL(18,0)
+}
+
+entity "PhieuThu" as PhieuThu <<Finance>> {
+    * **SoPhieu** : VARCHAR(12) <<PK>>
+    --
+    * MaDP : VARCHAR(12) <<FK>>
+    * MaNVThu : VARCHAR(10) <<FK>>
+    * NgayThu : DATETIME2(0)
+    * SoTien : DECIMAL(18,0)
+    * LoaiPhieu : VARCHAR(20)
+    * PhuongThuc : VARCHAR(20)
+}
+
+' ==================== 10 MỐI LIÊN KẾT (1 — 0..N) ====================
+HangPhong       ||--o{ Phong           : "MaHang"
+Phong           ||--o{ ChiTietDatPhong : "SoPhong"
+KhachHang       ||--o{ DatPhong        : "MaKH"
+NhanVien        ||--o{ DatPhong        : "lập đơn (MaNVTao)"
+DatPhong        ||--o{ ChiTietDatPhong : "MaDP"
+DatPhong        ||--o{ PhieuThu        : "MaDP"
+NhanVien        ||--o{ PhieuThu        : "thu tiền (MaNVThu)"
+ChiTietDatPhong ||--o{ SuDungDichVu    : "MaCTDP"
+NhomDichVu      ||--o{ DichVu          : "MaNhomDV"
+DichVu          ||--o{ SuDungDichVu    : "MaDV"
+
+legend bottom
+  **Chú giải:**
+  • **PK**: Khóa chính | **FK**: Khóa ngoại | **UQ**: Ràng buộc UNIQUE (`ChiTietDatPhong` có `UNIQUE(MaDP, SoPhong)`)
+  • **DISC**: Cột phân loại kế thừa TPH (`STANDARD` | `MEMBER` | `CORPORATE`) có ràng buộc `CK_KhachHang_TPH`
+  • **NULL**: Thuộc tính tùy chọn / ghi nhận sau lưu trú | **(*)**: NOT NULL | **||--o{**: Quan hệ 1 — 0..N
+endlegend
+
+@enduml
