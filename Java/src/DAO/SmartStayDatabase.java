@@ -1,7 +1,7 @@
-package DAO;
+package dao;
 
-import cotloi.Entity;
-import cotloi.IRepository;
+import model.Entity;
+import interfaces.IRepository;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -9,11 +9,11 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import mohinh.datphong.*;
-import mohinh.dichvu.*;
-import mohinh.khachhang.*;
-import mohinh.nhanvien.*;
-import mohinh.phong.*;
+import model.datphong.*;
+import model.dichvu.*;
+import model.khachhang.*;
+import model.nhanvien.*;
+import model.phong.*;
 
 /**
  * Kho dữ liệu trung tâm 93 bản ghi chuẩn hóa 3NF cho tầng DAO phiên bản Java (đồng bộ 100% với SmartStay.sql).

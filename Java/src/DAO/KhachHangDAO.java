@@ -1,7 +1,7 @@
-package DAO;
+package dao;
 
 import java.util.List;
-import mohinh.khachhang.*;
+import model.khachhang.*;
 
 public final class KhachHangDAO {
     private KhachHangDAO() {}

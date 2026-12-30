@@ -195,11 +195,11 @@ namespace SmartStay
 		
 		private System.Nullable<decimal> _DiemDanhGia;
 		
+		private EntitySet<SuDungDichVu> _SuDungDichVus;
+		
 		private EntityRef<DatPhong> _DatPhong;
 		
 		private EntityRef<Phong> _Phong;
-		
-		private EntitySet<SuDungDichVu> _SuDungDichVus;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -225,9 +225,9 @@ namespace SmartStay
 		
 		public ChiTietDatPhong()
 		{
+			this._SuDungDichVus = new EntitySet<SuDungDichVu>(new Action<SuDungDichVu>(this.attach_SuDungDichVus), new Action<SuDungDichVu>(this.detach_SuDungDichVus));
 			this._DatPhong = default(EntityRef<DatPhong>);
 			this._Phong = default(EntityRef<Phong>);
-			this._SuDungDichVus = new EntitySet<SuDungDichVu>(new Action<SuDungDichVu>(this.attach_SuDungDichVus), new Action<SuDungDichVu>(this.detach_SuDungDichVus));
 			OnCreated();
 		}
 		
@@ -399,7 +399,20 @@ namespace SmartStay
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="FK_ChiTietDatPhong_DatPhong", Storage="_DatPhong", ThisKey="MaDP", OtherKey="MaDP", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="ChiTietDatPhong_SuDungDichVu", Storage="_SuDungDichVus", ThisKey="MaCTDP", OtherKey="MaCTDP")]
+		public EntitySet<SuDungDichVu> SuDungDichVus
+		{
+			get
+			{
+				return this._SuDungDichVus;
+			}
+			set
+			{
+				this._SuDungDichVus.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="DatPhong_ChiTietDatPhong", Storage="_DatPhong", ThisKey="MaDP", OtherKey="MaDP", IsForeignKey=true)]
 		public DatPhong DatPhong
 		{
 			get
@@ -433,7 +446,7 @@ namespace SmartStay
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="FK_ChiTietDatPhong_Phong", Storage="_Phong", ThisKey="SoPhong", OtherKey="SoPhong", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Phong_ChiTietDatPhong", Storage="_Phong", ThisKey="SoPhong", OtherKey="SoPhong", IsForeignKey=true)]
 		public Phong Phong
 		{
 			get
@@ -464,19 +477,6 @@ namespace SmartStay
 					}
 					this.SendPropertyChanged("Phong");
 				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="FK_SuDungDichVu_ChiTietDP", Storage="_SuDungDichVus", ThisKey="MaCTDP", OtherKey="MaCTDP", DeleteRule="NO ACTION")]
-		public EntitySet<SuDungDichVu> SuDungDichVus
-		{
-			get
-			{
-				return this._SuDungDichVus;
-			}
-			set
-			{
-				this._SuDungDichVus.Assign(value);
 			}
 		}
 		
@@ -539,11 +539,11 @@ namespace SmartStay
 		
 		private EntitySet<ChiTietDatPhong> _ChiTietDatPhongs;
 		
+		private EntitySet<PhieuThu> _PhieuThus;
+		
 		private EntityRef<KhachHang> _KhachHang;
 		
 		private EntityRef<NhanVien> _NhanVien;
-		
-		private EntitySet<PhieuThu> _PhieuThus;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -572,9 +572,9 @@ namespace SmartStay
 		public DatPhong()
 		{
 			this._ChiTietDatPhongs = new EntitySet<ChiTietDatPhong>(new Action<ChiTietDatPhong>(this.attach_ChiTietDatPhongs), new Action<ChiTietDatPhong>(this.detach_ChiTietDatPhongs));
+			this._PhieuThus = new EntitySet<PhieuThu>(new Action<PhieuThu>(this.attach_PhieuThus), new Action<PhieuThu>(this.detach_PhieuThus));
 			this._KhachHang = default(EntityRef<KhachHang>);
 			this._NhanVien = default(EntityRef<NhanVien>);
-			this._PhieuThus = new EntitySet<PhieuThu>(new Action<PhieuThu>(this.attach_PhieuThus), new Action<PhieuThu>(this.detach_PhieuThus));
 			OnCreated();
 		}
 		
@@ -766,7 +766,7 @@ namespace SmartStay
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="FK_ChiTietDatPhong_DatPhong", Storage="_ChiTietDatPhongs", ThisKey="MaDP", OtherKey="MaDP", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="DatPhong_ChiTietDatPhong", Storage="_ChiTietDatPhongs", ThisKey="MaDP", OtherKey="MaDP")]
 		public EntitySet<ChiTietDatPhong> ChiTietDatPhongs
 		{
 			get
@@ -779,7 +779,20 @@ namespace SmartStay
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="FK_DatPhong_KhachHang", Storage="_KhachHang", ThisKey="MaKH", OtherKey="MaKH", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="DatPhong_PhieuThu", Storage="_PhieuThus", ThisKey="MaDP", OtherKey="MaDP")]
+		public EntitySet<PhieuThu> PhieuThus
+		{
+			get
+			{
+				return this._PhieuThus;
+			}
+			set
+			{
+				this._PhieuThus.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="KhachHang_DatPhong", Storage="_KhachHang", ThisKey="MaKH", OtherKey="MaKH", IsForeignKey=true)]
 		public KhachHang KhachHang
 		{
 			get
@@ -813,7 +826,7 @@ namespace SmartStay
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="FK_DatPhong_NhanVienTao", Storage="_NhanVien", ThisKey="MaNVTao", OtherKey="MaNV", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="NhanVien_DatPhong", Storage="_NhanVien", ThisKey="MaNVTao", OtherKey="MaNV", IsForeignKey=true)]
 		public NhanVien NhanVien
 		{
 			get
@@ -844,19 +857,6 @@ namespace SmartStay
 					}
 					this.SendPropertyChanged("NhanVien");
 				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="FK_PhieuThu_DatPhong", Storage="_PhieuThus", ThisKey="MaDP", OtherKey="MaDP", DeleteRule="NO ACTION")]
-		public EntitySet<PhieuThu> PhieuThus
-		{
-			get
-			{
-				return this._PhieuThus;
-			}
-			set
-			{
-				this._PhieuThus.Assign(value);
 			}
 		}
 		
@@ -921,9 +921,9 @@ namespace SmartStay
 		
 		private string _MaNhomDV;
 		
-		private EntityRef<NhomDichVu> _NhomDichVu;
-		
 		private EntitySet<SuDungDichVu> _SuDungDichVus;
+		
+		private EntityRef<NhomDichVu> _NhomDichVu;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -943,8 +943,8 @@ namespace SmartStay
 		
 		public DichVu()
 		{
-			this._NhomDichVu = default(EntityRef<NhomDichVu>);
 			this._SuDungDichVus = new EntitySet<SuDungDichVu>(new Action<SuDungDichVu>(this.attach_SuDungDichVus), new Action<SuDungDichVu>(this.detach_SuDungDichVus));
+			this._NhomDichVu = default(EntityRef<NhomDichVu>);
 			OnCreated();
 		}
 		
@@ -1052,7 +1052,20 @@ namespace SmartStay
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="FK_DichVu_NhomDichVu", Storage="_NhomDichVu", ThisKey="MaNhomDV", OtherKey="MaNhomDV", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="DichVu_SuDungDichVu", Storage="_SuDungDichVus", ThisKey="MaDV", OtherKey="MaDV")]
+		public EntitySet<SuDungDichVu> SuDungDichVus
+		{
+			get
+			{
+				return this._SuDungDichVus;
+			}
+			set
+			{
+				this._SuDungDichVus.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="NhomDichVu_DichVu", Storage="_NhomDichVu", ThisKey="MaNhomDV", OtherKey="MaNhomDV", IsForeignKey=true)]
 		public NhomDichVu NhomDichVu
 		{
 			get
@@ -1083,19 +1096,6 @@ namespace SmartStay
 					}
 					this.SendPropertyChanged("NhomDichVu");
 				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="FK_SuDungDichVu_DichVu", Storage="_SuDungDichVus", ThisKey="MaDV", OtherKey="MaDV", DeleteRule="NO ACTION")]
-		public EntitySet<SuDungDichVu> SuDungDichVus
-		{
-			get
-			{
-				return this._SuDungDichVus;
-			}
-			set
-			{
-				this._SuDungDichVus.Assign(value);
 			}
 		}
 		
@@ -1248,7 +1248,7 @@ namespace SmartStay
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="FK_Phong_HangPhong", Storage="_Phongs", ThisKey="MaHang", OtherKey="MaHang", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="HangPhong_Phong", Storage="_Phongs", ThisKey="MaHang", OtherKey="MaHang")]
 		public EntitySet<Phong> Phongs
 		{
 			get
@@ -1437,7 +1437,7 @@ namespace SmartStay
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="FK_DatPhong_KhachHang", Storage="_DatPhongs", ThisKey="MaKH", OtherKey="MaKH", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="KhachHang_DatPhong", Storage="_DatPhongs", ThisKey="MaKH", OtherKey="MaKH")]
 		public EntitySet<DatPhong> DatPhongs
 		{
 			get
@@ -1722,7 +1722,7 @@ namespace SmartStay
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="FK_DatPhong_NhanVienTao", Storage="_DatPhongs", ThisKey="MaNV", OtherKey="MaNVTao", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="NhanVien_DatPhong", Storage="_DatPhongs", ThisKey="MaNV", OtherKey="MaNVTao")]
 		public EntitySet<DatPhong> DatPhongs
 		{
 			get
@@ -1735,7 +1735,7 @@ namespace SmartStay
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="FK_PhieuThu_NhanVienThu", Storage="_PhieuThus", ThisKey="MaNV", OtherKey="MaNVThu", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="NhanVien_PhieuThu", Storage="_PhieuThus", ThisKey="MaNV", OtherKey="MaNVThu")]
 		public EntitySet<PhieuThu> PhieuThus
 		{
 			get
@@ -1906,7 +1906,7 @@ namespace SmartStay
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="FK_DichVu_NhomDichVu", Storage="_DichVus", ThisKey="MaNhomDV", OtherKey="MaNhomDV", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="NhomDichVu_DichVu", Storage="_DichVus", ThisKey="MaNhomDV", OtherKey="MaNhomDV")]
 		public EntitySet<DichVu> DichVus
 		{
 			get
@@ -2151,7 +2151,7 @@ namespace SmartStay
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="FK_PhieuThu_DatPhong", Storage="_DatPhong", ThisKey="MaDP", OtherKey="MaDP", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="DatPhong_PhieuThu", Storage="_DatPhong", ThisKey="MaDP", OtherKey="MaDP", IsForeignKey=true)]
 		public DatPhong DatPhong
 		{
 			get
@@ -2185,7 +2185,7 @@ namespace SmartStay
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="FK_PhieuThu_NhanVienThu", Storage="_NhanVien", ThisKey="MaNVThu", OtherKey="MaNV", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="NhanVien_PhieuThu", Storage="_NhanVien", ThisKey="MaNVThu", OtherKey="MaNV", IsForeignKey=true)]
 		public NhanVien NhanVien
 		{
 			get
@@ -2363,7 +2363,7 @@ namespace SmartStay
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="FK_ChiTietDatPhong_Phong", Storage="_ChiTietDatPhongs", ThisKey="SoPhong", OtherKey="SoPhong", DeleteRule="NO ACTION")]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Phong_ChiTietDatPhong", Storage="_ChiTietDatPhongs", ThisKey="SoPhong", OtherKey="SoPhong")]
 		public EntitySet<ChiTietDatPhong> ChiTietDatPhongs
 		{
 			get
@@ -2376,7 +2376,7 @@ namespace SmartStay
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="FK_Phong_HangPhong", Storage="_HangPhong", ThisKey="MaHang", OtherKey="MaHang", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="HangPhong_Phong", Storage="_HangPhong", ThisKey="MaHang", OtherKey="MaHang", IsForeignKey=true)]
 		public HangPhong HangPhong
 		{
 			get
@@ -2618,7 +2618,7 @@ namespace SmartStay
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="FK_SuDungDichVu_ChiTietDP", Storage="_ChiTietDatPhong", ThisKey="MaCTDP", OtherKey="MaCTDP", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="ChiTietDatPhong_SuDungDichVu", Storage="_ChiTietDatPhong", ThisKey="MaCTDP", OtherKey="MaCTDP", IsForeignKey=true)]
 		public ChiTietDatPhong ChiTietDatPhong
 		{
 			get
@@ -2652,7 +2652,7 @@ namespace SmartStay
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="FK_SuDungDichVu_DichVu", Storage="_DichVu", ThisKey="MaDV", OtherKey="MaDV", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="DichVu_SuDungDichVu", Storage="_DichVu", ThisKey="MaDV", OtherKey="MaDV", IsForeignKey=true)]
 		public DichVu DichVu
 		{
 			get

@@ -1,5 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Database Name="SmartStayDB" EntityNamespace="SmartStay" ContextNamespace="SmartStay" Class="SmartStayDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="SmartStayDB" EntityNamespace="SmartStay" ContextNamespace="SmartStay" Class="SmartStayDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
   <Connection Mode="AppSettings" ConnectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=SmartStayDB;Integrated Security=True" SettingsObjectName="SmartStay.Properties.Settings" SettingsPropertyName="SmartStayDBConnectionString" Provider="System.Data.SqlClient" />
   <Table Name="dbo.ChiTietDatPhong" Member="ChiTietDatPhongs">
     <Type Name="ChiTietDatPhong">
@@ -11,9 +10,9 @@
       <Column Name="ThoiDiemCheckIn" Type="System.DateTime" DbType="DateTime2(0)" CanBeNull="true" />
       <Column Name="ThoiDiemCheckOut" Type="System.DateTime" DbType="DateTime2(0)" CanBeNull="true" />
       <Column Name="DiemDanhGia" Type="System.Decimal" DbType="Decimal(3,1)" CanBeNull="true" />
-      <Association Name="FK_ChiTietDatPhong_DatPhong" Member="DatPhong" ThisKey="MaDP" OtherKey="MaDP" Type="DatPhong" IsForeignKey="true" />
-      <Association Name="FK_ChiTietDatPhong_Phong" Member="Phong" ThisKey="SoPhong" OtherKey="SoPhong" Type="Phong" IsForeignKey="true" />
-      <Association Name="FK_SuDungDichVu_ChiTietDP" Member="SuDungDichVus" ThisKey="MaCTDP" OtherKey="MaCTDP" Type="SuDungDichVu" DeleteRule="NO ACTION" />
+      <Association Name="ChiTietDatPhong_SuDungDichVu" Member="SuDungDichVus" ThisKey="MaCTDP" OtherKey="MaCTDP" Type="SuDungDichVu" />
+      <Association Name="DatPhong_ChiTietDatPhong" Member="DatPhong" ThisKey="MaDP" OtherKey="MaDP" Type="DatPhong" IsForeignKey="true" />
+      <Association Name="Phong_ChiTietDatPhong" Member="Phong" ThisKey="SoPhong" OtherKey="SoPhong" Type="Phong" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.DatPhong" Member="DatPhongs">
@@ -27,10 +26,10 @@
       <Column Name="TienCocYeuCau" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
       <Column Name="TyLeGiamGiaChot" Type="System.Decimal" DbType="Decimal(5,2) NOT NULL" CanBeNull="false" />
       <Column Name="TrangThaiDP" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
-      <Association Name="FK_ChiTietDatPhong_DatPhong" Member="ChiTietDatPhongs" ThisKey="MaDP" OtherKey="MaDP" Type="ChiTietDatPhong" DeleteRule="NO ACTION" />
-      <Association Name="FK_DatPhong_KhachHang" Member="KhachHang" ThisKey="MaKH" OtherKey="MaKH" Type="KhachHang" IsForeignKey="true" />
-      <Association Name="FK_DatPhong_NhanVienTao" Member="NhanVien" ThisKey="MaNVTao" OtherKey="MaNV" Type="NhanVien" IsForeignKey="true" />
-      <Association Name="FK_PhieuThu_DatPhong" Member="PhieuThus" ThisKey="MaDP" OtherKey="MaDP" Type="PhieuThu" DeleteRule="NO ACTION" />
+      <Association Name="DatPhong_ChiTietDatPhong" Member="ChiTietDatPhongs" ThisKey="MaDP" OtherKey="MaDP" Type="ChiTietDatPhong" />
+      <Association Name="DatPhong_PhieuThu" Member="PhieuThus" ThisKey="MaDP" OtherKey="MaDP" Type="PhieuThu" />
+      <Association Name="KhachHang_DatPhong" Member="KhachHang" ThisKey="MaKH" OtherKey="MaKH" Type="KhachHang" IsForeignKey="true" />
+      <Association Name="NhanVien_DatPhong" Member="NhanVien" ThisKey="MaNVTao" OtherKey="MaNV" Type="NhanVien" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.DichVu" Member="DichVus">
@@ -40,8 +39,8 @@
       <Column Name="DonViTinh" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
       <Column Name="DonGiaNiemYet" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
       <Column Name="MaNhomDV" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
-      <Association Name="FK_DichVu_NhomDichVu" Member="NhomDichVu" ThisKey="MaNhomDV" OtherKey="MaNhomDV" Type="NhomDichVu" IsForeignKey="true" />
-      <Association Name="FK_SuDungDichVu_DichVu" Member="SuDungDichVus" ThisKey="MaDV" OtherKey="MaDV" Type="SuDungDichVu" DeleteRule="NO ACTION" />
+      <Association Name="DichVu_SuDungDichVu" Member="SuDungDichVus" ThisKey="MaDV" OtherKey="MaDV" Type="SuDungDichVu" />
+      <Association Name="NhomDichVu_DichVu" Member="NhomDichVu" ThisKey="MaNhomDV" OtherKey="MaNhomDV" Type="NhomDichVu" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.HangPhong" Member="HangPhongs">
@@ -50,7 +49,7 @@
       <Column Name="TenHang" Type="System.String" DbType="NVarChar(80) NOT NULL" CanBeNull="false" />
       <Column Name="DonGiaDemNiemYet" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
       <Column Name="SucChuaToiDa" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Association Name="FK_Phong_HangPhong" Member="Phongs" ThisKey="MaHang" OtherKey="MaHang" Type="Phong" DeleteRule="NO ACTION" />
+      <Association Name="HangPhong_Phong" Member="Phongs" ThisKey="MaHang" OtherKey="MaHang" Type="Phong" />
     </Type>
   </Table>
   <Table Name="dbo.KhachHang" Member="KhachHangs">
@@ -60,7 +59,7 @@
       <Column Name="CCCD_Passport" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
       <Column Name="SoDienThoai" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
       <Column Name="LoaiKhach" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" IsDiscriminator="true" />
-      <Association Name="FK_DatPhong_KhachHang" Member="DatPhongs" ThisKey="MaKH" OtherKey="MaKH" Type="DatPhong" DeleteRule="NO ACTION" />
+      <Association Name="KhachHang_DatPhong" Member="DatPhongs" ThisKey="MaKH" OtherKey="MaKH" Type="DatPhong" />
       <Type Name="KhachVangLai" InheritanceCode="STANDARD" IsInheritanceDefault="true" />
       <Type Name="KhachThanhVien" InheritanceCode="MEMBER">
         <Column Name="HangThe" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
@@ -77,8 +76,8 @@
       <Column Name="HoTen" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
       <Column Name="VaiTro" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" IsDiscriminator="true" />
       <Column Name="DangLamViec" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Association Name="FK_DatPhong_NhanVienTao" Member="DatPhongs" ThisKey="MaNV" OtherKey="MaNVTao" Type="DatPhong" DeleteRule="NO ACTION" />
-      <Association Name="FK_PhieuThu_NhanVienThu" Member="PhieuThus" ThisKey="MaNV" OtherKey="MaNVThu" Type="PhieuThu" DeleteRule="NO ACTION" />
+      <Association Name="NhanVien_DatPhong" Member="DatPhongs" ThisKey="MaNV" OtherKey="MaNVTao" Type="DatPhong" />
+      <Association Name="NhanVien_PhieuThu" Member="PhieuThus" ThisKey="MaNV" OtherKey="MaNVThu" Type="PhieuThu" />
       <Type Name="NvLeTan" InheritanceCode="LE_TAN" IsInheritanceDefault="true" />
       <Type Name="NvThuNgan" InheritanceCode="THU_NGAN" />
       <Type Name="NvQuanLy" InheritanceCode="QUAN_LY" />
@@ -88,7 +87,7 @@
     <Type Name="NhomDichVu">
       <Column Name="MaNhomDV" Type="System.String" DbType="VarChar(10) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
       <Column Name="TenNhomDV" Type="System.String" DbType="NVarChar(80) NOT NULL" CanBeNull="false" />
-      <Association Name="FK_DichVu_NhomDichVu" Member="DichVus" ThisKey="MaNhomDV" OtherKey="MaNhomDV" Type="DichVu" DeleteRule="NO ACTION" />
+      <Association Name="NhomDichVu_DichVu" Member="DichVus" ThisKey="MaNhomDV" OtherKey="MaNhomDV" Type="DichVu" />
     </Type>
   </Table>
   <Table Name="dbo.PhieuThu" Member="PhieuThus">
@@ -100,8 +99,8 @@
       <Column Name="SoTien" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
       <Column Name="LoaiPhieu" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
       <Column Name="PhuongThuc" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
-      <Association Name="FK_PhieuThu_DatPhong" Member="DatPhong" ThisKey="MaDP" OtherKey="MaDP" Type="DatPhong" IsForeignKey="true" />
-      <Association Name="FK_PhieuThu_NhanVienThu" Member="NhanVien" ThisKey="MaNVThu" OtherKey="MaNV" Type="NhanVien" IsForeignKey="true" />
+      <Association Name="DatPhong_PhieuThu" Member="DatPhong" ThisKey="MaDP" OtherKey="MaDP" Type="DatPhong" IsForeignKey="true" />
+      <Association Name="NhanVien_PhieuThu" Member="NhanVien" ThisKey="MaNVThu" OtherKey="MaNV" Type="NhanVien" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.Phong" Member="Phongs">
@@ -110,8 +109,8 @@
       <Column Name="Tang" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="MaHang" Type="System.String" DbType="VarChar(10) NOT NULL" CanBeNull="false" />
       <Column Name="TrangThaiPhong" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
-      <Association Name="FK_ChiTietDatPhong_Phong" Member="ChiTietDatPhongs" ThisKey="SoPhong" OtherKey="SoPhong" Type="ChiTietDatPhong" DeleteRule="NO ACTION" />
-      <Association Name="FK_Phong_HangPhong" Member="HangPhong" ThisKey="MaHang" OtherKey="MaHang" Type="HangPhong" IsForeignKey="true" />
+      <Association Name="Phong_ChiTietDatPhong" Member="ChiTietDatPhongs" ThisKey="SoPhong" OtherKey="SoPhong" Type="ChiTietDatPhong" />
+      <Association Name="HangPhong_Phong" Member="HangPhong" ThisKey="MaHang" OtherKey="MaHang" Type="HangPhong" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.SuDungDichVu" Member="SuDungDichVus">
@@ -122,8 +121,8 @@
       <Column Name="ThoiDiemSuDung" Type="System.DateTime" DbType="DateTime2(0) NOT NULL" CanBeNull="false" />
       <Column Name="SoLuong" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="DonGiaChot" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
-      <Association Name="FK_SuDungDichVu_ChiTietDP" Member="ChiTietDatPhong" ThisKey="MaCTDP" OtherKey="MaCTDP" Type="ChiTietDatPhong" IsForeignKey="true" />
-      <Association Name="FK_SuDungDichVu_DichVu" Member="DichVu" ThisKey="MaDV" OtherKey="MaDV" Type="DichVu" IsForeignKey="true" />
+      <Association Name="ChiTietDatPhong_SuDungDichVu" Member="ChiTietDatPhong" ThisKey="MaCTDP" OtherKey="MaCTDP" Type="ChiTietDatPhong" IsForeignKey="true" />
+      <Association Name="DichVu_SuDungDichVu" Member="DichVu" ThisKey="MaDV" OtherKey="MaDV" Type="DichVu" IsForeignKey="true" />
     </Type>
   </Table>
 </Database>

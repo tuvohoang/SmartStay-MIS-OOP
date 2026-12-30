@@ -1,7 +1,7 @@
-package DAO;
+package dao;
 
 import java.util.List;
-import mohinh.datphong.*;
+import model.datphong.*;
 
 public final class DatPhongDAO {
     private DatPhongDAO() {}

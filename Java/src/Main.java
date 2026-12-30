@@ -1,16 +1,17 @@
-import DAO.DatPhongDAO;
-import DAO.KhachHangDAO;
-import DAO.SmartStayDatabase;
-import baocao.HotelFolioFormatter;
+import dao.DaoDemo;
+import dao.DatPhongDAO;
+import dao.KhachHangDAO;
+import dao.SmartStayDatabase;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
-import kiemthu.SmartStayUnitTests;
-import mohinh.datphong.DatPhong;
-import nghiepvu.BookingService;
-import truyvan.SmartStayStreamQueries;
+import model.datphong.DatPhong;
+import query.TruyVan;
+import reporting.HotelFolioFormatter;
+import services.BookingService;
+import testing.SmartStayUnitTests;
 
 public final class Main {
     public static void main(String[] args) {
@@ -25,11 +26,16 @@ public final class Main {
             return;
         }
 
+        if (argList.contains("--dao-demo")) {
+            DaoDemo.chayDemo(store);
+            return;
+        }
+
         if (argList.contains("--queries-only")) {
             System.out.println("========================================================================================");
             System.out.println("   SMARTSTAY MIS — BỘ 30 TRUY VẤN NGHIỆP VỤ & PHÂN TÍCH (JAVA STREAM API)              ");
             System.out.println("========================================================================================");
-            SmartStayStreamQueries.chayTatCa30Cau(store);
+            TruyVan.chayTatCa30Cau(store);
             System.out.println();
             System.out.println("========================================================================================");
             System.out.println("Đã hoàn tất 30 câu truy vấn.");
@@ -38,63 +44,52 @@ public final class Main {
 
         if (argList.contains("--all") || System.console() == null) {
             svc.chayDemoKienTrucOOP();
+            DaoDemo.chayDemo(store);
             SmartStayUnitTests.inKetQuaRaConsole();
             System.out.println();
             System.out.println("==========================================================================================");
             System.out.println("   PHẦN C — KẾT QUẢ 30 CÂU TRUY VẤN JAVA STREAM API (Q01 -> Q30)                          ");
             System.out.println("==========================================================================================");
-            SmartStayStreamQueries.chayTatCa30Cau(store);
+            TruyVan.chayTatCa30Cau(store);
             return;
         }
 
+        // Menu trực tiếp kiểu SkyBooking: gõ thẳng 1..30 để đối chiếu song song với C# trên 2 cửa sổ!
         try (Scanner sc = new Scanner(System.in, StandardCharsets.UTF_8)) {
             while (true) {
-                System.out.println();
-                System.out.println("==============================================================================");
-                System.out.println("   HỆ THỐNG QUẢN LÝ ĐẶT PHÒNG KHÁCH SẠN SMARTSTAY MIS (BẢN JAVA)              ");
-                System.out.println("==============================================================================");
-                System.out.println("  [1] Chạy trọn bộ: Demo OOP + 24 Unit Tests + Tất cả 30 câu Stream API");
-                System.out.println("  [2] Chỉ chạy Demo Kiến trúc OOP (2x TPH, DAO, Design Patterns)");
-                System.out.println("  [3] Chạy toàn bộ 30 câu truy vấn Java Stream API (Q01 -> Q30)");
-                System.out.println("  [4] Chọn chạy 1 câu truy vấn cụ thể (nhập từ 1 đến 30)");
-                System.out.println("  [5] In Hóa đơn Quyết toán (Hotel Guest Folio) theo Mã hợp đồng");
-                System.out.println("  [6] Chạy Bộ 24 Unit Tests Tự động");
-                System.out.println("  [0] Thoát");
-                System.out.print("Chọn chức năng: ");
+                inMenuChinh();
+                System.out.print("Chọn chức năng (1..30: Câu truy vấn | 31..34, 99, 0): ");
 
                 String chon = sc.hasNextLine() ? sc.nextLine().trim() : "0";
                 if ("0".equals(chon)) break;
 
+                try {
+                    int soCau = Integer.parseInt(chon);
+                    if (soCau >= 1 && soCau <= 30) {
+                        TruyVan.chayMotCau(store, soCau);
+                        continue;
+                    }
+                } catch (NumberFormatException ignored) {}
+
                 switch (chon) {
-                    case "1":
+                    case "31":
+                        DaoDemo.chayDemo(store);
+                        break;
+                    case "32":
                         svc.chayDemoKienTrucOOP();
+                        break;
+                    case "33":
                         SmartStayUnitTests.inKetQuaRaConsole();
-                        SmartStayStreamQueries.chayTatCa30Cau(store);
                         break;
-                    case "2":
-                        svc.chayDemoKienTrucOOP();
-                        break;
-                    case "3":
-                        SmartStayStreamQueries.chayTatCa30Cau(store);
-                        break;
-                    case "4":
-                        System.out.print("Nhập số thứ tự câu (1..30): ");
-                        try {
-                            int cau = Integer.parseInt(sc.nextLine().trim());
-                            SmartStayStreamQueries.chayMotCau(store, cau);
-                        } catch (NumberFormatException ex) {
-                            System.out.println("Số câu không hợp lệ!");
-                        }
-                        break;
-                    case "5":
+                    case "34":
                         System.out.print("Nhập Mã hợp đồng (VD: DP05, DP02): ");
                         String ma = sc.nextLine().trim().toUpperCase();
                         DatPhong dp = DatPhongDAO.timTheoMa(ma);
                         if (dp == null) System.out.println("Không tìm thấy hợp đồng " + ma);
                         else System.out.println(HotelFolioFormatter.taoBanInFolio(dp, KhachHangDAO.timTheoMa(dp.getMaKH()), store));
                         break;
-                    case "6":
-                        SmartStayUnitTests.inKetQuaRaConsole();
+                    case "99":
+                        TruyVan.chayTatCa30Cau(store);
                         break;
                     default:
                         System.out.println("Lựa chọn không hợp lệ.");
@@ -102,5 +97,18 @@ public final class Main {
                 }
             }
         }
+    }
+
+    private static void inMenuChinh() {
+        System.out.println();
+        System.out.println("=============== MENU TRUY VẤN SMARTSTAY MIS (JAVA STREAM API) ================");
+        System.out.println("  [1..30] Gõ trực tiếp số câu (1 đến 30) để chạy nhanh từng câu truy vấn");
+        System.out.println("  [31] Demo DAO (CRUD 5 bước: Insert/Read/Update/Stream/Delete)");
+        System.out.println("  [32] Demo Kiến trúc OOP (2x TPH, DAO, Strategy & State Machine)");
+        System.out.println("  [33] Chạy Bộ 24 Unit Tests Tự động (UT01 -> UT24)");
+        System.out.println("  [34] In Hóa đơn Quyết toán (Hotel Guest Folio) theo Mã hợp đồng");
+        System.out.println("  [99] Chạy toàn bộ 30 câu truy vấn (Q01 -> Q30)");
+        System.out.println("  [0]  Thoát");
+        System.out.println("==============================================================================");
     }
 }

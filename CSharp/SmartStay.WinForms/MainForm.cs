@@ -6,14 +6,16 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
-using SmartStay.BaoCao;
-using SmartStay.ChienLuoc;
-using SmartStay.CotLoi;
+using SmartStay.Reporting;
+using SmartStay.Strategies;
+using SmartStay.Enums;
+using SmartStay.Interfaces;
+using SmartStay.Models;
 using SmartStay.DAO;
-using SmartStay.KiemThu;
-using SmartStay.NghiepVu;
-using SmartStay.NgoaiLe;
-using SmartStay.TruyVan;
+using SmartStay.Testing;
+using SmartStay.Services;
+using SmartStay.Exceptions;
+using SmartStay.Query;
 
 namespace SmartStay.WinForms
 {

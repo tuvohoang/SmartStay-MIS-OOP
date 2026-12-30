@@ -1,7 +1,7 @@
-package DAO;
+package dao;
 
 import java.util.List;
-import mohinh.phong.*;
+import model.phong.*;
 
 public final class PhongDAO {
     private PhongDAO() {}

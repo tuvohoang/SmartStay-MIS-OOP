@@ -1,7 +1,7 @@
-package DAO;
+package dao;
 
 import java.util.List;
-import mohinh.nhanvien.*;
+import model.nhanvien.*;
 
 public final class NhanVienDAO {
     private NhanVienDAO() {}

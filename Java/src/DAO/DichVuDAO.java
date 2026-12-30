@@ -1,7 +1,7 @@
-package DAO;
+package dao;
 
 import java.util.List;
-import mohinh.dichvu.*;
+import model.dichvu.*;
 
 public final class DichVuDAO {
     private DichVuDAO() {}
