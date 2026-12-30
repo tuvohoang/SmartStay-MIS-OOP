@@ -1601,7 +1601,10 @@ namespace SmartStay
 	}
 	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.NhanVien")]
-	public partial class NhanVien : INotifyPropertyChanging, INotifyPropertyChanged
+	[global::System.Data.Linq.Mapping.InheritanceMappingAttribute(Code="LE_TAN", Type=typeof(NvLeTan), IsDefault=true)]
+	[global::System.Data.Linq.Mapping.InheritanceMappingAttribute(Code="THU_NGAN", Type=typeof(NvThuNgan))]
+	[global::System.Data.Linq.Mapping.InheritanceMappingAttribute(Code="QUAN_LY", Type=typeof(NvQuanLy))]
+	public abstract partial class NhanVien : INotifyPropertyChanging, INotifyPropertyChanged
 	{
 		
 		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
@@ -1679,7 +1682,7 @@ namespace SmartStay
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VaiTro", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VaiTro", DbType="VarChar(20) NOT NULL", CanBeNull=false, IsDiscriminator=true)]
 		public string VaiTro
 		{
 			get
@@ -1787,6 +1790,51 @@ namespace SmartStay
 		{
 			this.SendPropertyChanging();
 			entity.NhanVien = null;
+		}
+	}
+	
+	public partial class NvLeTan : NhanVien
+	{
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    #endregion
+		
+		public NvLeTan()
+		{
+			OnCreated();
+		}
+	}
+	
+	public partial class NvThuNgan : NhanVien
+	{
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    #endregion
+		
+		public NvThuNgan()
+		{
+			OnCreated();
+		}
+	}
+	
+	public partial class NvQuanLy : NhanVien
+	{
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    #endregion
+		
+		public NvQuanLy()
+		{
+			OnCreated();
 		}
 	}
 	

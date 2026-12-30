@@ -72,13 +72,16 @@
     </Type>
   </Table>
   <Table Name="dbo.NhanVien" Member="NhanViens">
-    <Type Name="NhanVien">
+    <Type Name="NhanVien" Modifier="Abstract">
       <Column Name="MaNV" Type="System.String" DbType="VarChar(10) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
       <Column Name="HoTen" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
-      <Column Name="VaiTro" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="VaiTro" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" IsDiscriminator="true" />
       <Column Name="DangLamViec" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
       <Association Name="FK_DatPhong_NhanVienTao" Member="DatPhongs" ThisKey="MaNV" OtherKey="MaNVTao" Type="DatPhong" DeleteRule="NO ACTION" />
       <Association Name="FK_PhieuThu_NhanVienThu" Member="PhieuThus" ThisKey="MaNV" OtherKey="MaNVThu" Type="PhieuThu" DeleteRule="NO ACTION" />
+      <Type Name="NvLeTan" InheritanceCode="LE_TAN" IsInheritanceDefault="true" />
+      <Type Name="NvThuNgan" InheritanceCode="THU_NGAN" />
+      <Type Name="NvQuanLy" InheritanceCode="QUAN_LY" />
     </Type>
   </Table>
   <Table Name="dbo.NhomDichVu" Member="NhomDichVus">

@@ -3,11 +3,11 @@
     "configurations": [
         {
             "type": "java",
-            "name": "Run SmartStay MIS (Java)",
+            "name": "Run SmartStay MIS (Java Main)",
             "request": "launch",
-            "mainClass": "vn.ute.smartstay.App",
-            "encoding": "UTF-8",
-            "console": "integratedTerminal"
+            "mainClass": "Main",
+            "vmArgs": "-Dfile.encoding=UTF-8",
+            "encoding": "UTF-8"
         }
     ]
 }

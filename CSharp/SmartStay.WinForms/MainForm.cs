@@ -6,13 +6,14 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
-using SmartStay.Common;
-using SmartStay.Domain.Exceptions;
-using SmartStay.Queries;
-using SmartStay.Reporting;
-using SmartStay.Services;
-using SmartStay.Strategies;
-using SmartStay.Testing;
+using SmartStay.BaoCao;
+using SmartStay.ChienLuoc;
+using SmartStay.CotLoi;
+using SmartStay.DAO;
+using SmartStay.KiemThu;
+using SmartStay.NghiepVu;
+using SmartStay.NgoaiLe;
+using SmartStay.TruyVan;
 
 namespace SmartStay.WinForms
 {
@@ -354,21 +355,21 @@ namespace SmartStay.WinForms
         }
 
         // =====================================================================
-        // TAB 4: BỘ 20 UNIT TESTS TỰ ĐỘNG & NHẬT KÝ SỰ KIỆN OBSERVER
+        // TAB 4: BỘ 24 UNIT TESTS TỰ ĐỘNG & NHẬT KÝ SỰ KIỆN OBSERVER
         // =====================================================================
         private TabPage TaoTab4_UnitTestsVaLogs()
         {
-            var page = new TabPage("4. Kiểm định 20 Unit Tests & Nhật ký Observer");
+            var page = new TabPage("4. Kiểm định 24 Unit Tests & Nhật ký Observer");
             var split = new SplitContainer { Dock = DockStyle.Fill, Orientation = Orientation.Horizontal, SplitterDistance = 470, Padding = new Padding(12) };
 
             var topBar = new Panel { Dock = DockStyle.Top, Height = 50, BackColor = Color.White, Padding = new Padding(10) };
-            var btnRunTests = TaoNut("Chạy Toàn bộ 20 Unit Tests Tự động", Color.FromArgb(22, 163, 74), 275, 32);
+            var btnRunTests = TaoNut("Chạy Toàn bộ 24 Unit Tests Tự động", Color.FromArgb(22, 163, 74), 275, 32);
             btnRunTests.Dock = DockStyle.Left;
             btnRunTests.Click += (s, e) => Chay20UnitTestsTrenUI();
 
             _lblTestSummary = new Label
             {
-                Text = "Nhấn nút để chạy kiểm định tự động 20 kịch bản OOP & SQL...",
+                Text = "Nhấn nút để chạy kiểm định tự động 24 kịch bản OOP, DAO & SQL...",
                 Font = new Font("Segoe UI", 11f, FontStyle.Bold),
                 ForeColor = Color.FromArgb(22, 101, 52),
                 AutoSize = true,

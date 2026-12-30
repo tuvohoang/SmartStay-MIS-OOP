@@ -45,34 +45,70 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Common\KhoangNgayLuuTru.cs" />
-    <Compile Include="Common\Result.cs" />
+    <Compile Include="cotloi\ChinhSachDatPhong.cs" />
+    <Compile Include="cotloi\CoTheDatPhong.cs" />
+    <Compile Include="cotloi\CoTheDoiLich.cs" />
+    <Compile Include="cotloi\HopDongTaiChinh.cs" />
+    <Compile Include="cotloi\KhoangNgayLuuTru.cs" />
+    <Compile Include="cotloi\KiemSoatQuyenTruyCap.cs" />
+    <Compile Include="cotloi\LangNgheSuKienDatPhong.cs" />
+    <Compile Include="cotloi\LoaiKhachHang.cs" />
+    <Compile Include="cotloi\Result.cs" />
+    <Compile Include="cotloi\SuKienDatPhong.cs" />
+    <Compile Include="cotloi\TrangThaiDatPhong.cs" />
+    <Compile Include="cotloi\VaiTroNhanVien.cs" />
+    <Compile Include="mohinh\khachhang\KhachHang.cs" />
+    <Compile Include="mohinh\khachhang\KhachVangLai.cs" />
+    <Compile Include="mohinh\khachhang\KhachThanhVien.cs" />
+    <Compile Include="mohinh\khachhang\KhachDoanhNghiep.cs" />
+    <Compile Include="mohinh\nhanvien\NhanVien.cs" />
+    <Compile Include="mohinh\nhanvien\NvLeTan.cs" />
+    <Compile Include="mohinh\nhanvien\NvThuNgan.cs" />
+    <Compile Include="mohinh\nhanvien\NvQuanLy.cs" />
+    <Compile Include="mohinh\phong\HangPhong.cs" />
+    <Compile Include="mohinh\phong\Phong.cs" />
+    <Compile Include="mohinh\datphong\DatPhong.cs" />
+    <Compile Include="mohinh\datphong\ChiTietDatPhong.cs" />
+    <Compile Include="mohinh\datphong\PhieuThu.cs" />
+    <Compile Include="mohinh\dichvu\NhomDichVu.cs" />
+    <Compile Include="mohinh\dichvu\DichVu.cs" />
+    <Compile Include="mohinh\dichvu\SuDungDichVu.cs" />
+    <Compile Include="ngoaile\SmartStayDomainException.cs" />
+    <Compile Include="ngoaile\PhongKhongKhaDungException.cs" />
+    <Compile Include="ngoaile\VuotSucChuaPhongException.cs" />
+    <Compile Include="ngoaile\ViPhamTrangThaiDonException.cs" />
+    <Compile Include="ngoaile\ThanhToanKhongHopLeException.cs" />
+    <Compile Include="ngoaile\VuotGioiHanDoiLichException.cs" />
+    <Compile Include="ngoaile\KhongCoQuyenVipException.cs" />
+    <Compile Include="DAO\KhachHangDAO.cs" />
+    <Compile Include="DAO\NhanVienDAO.cs" />
+    <Compile Include="DAO\PhongDAO.cs" />
+    <Compile Include="DAO\DatPhongDAO.cs" />
+    <Compile Include="DAO\DichVuDAO.cs" />
+    <Compile Include="DAO\PhieuThuDAO.cs" />
     <Compile Include="Data\SmartStay.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>SmartStay.dbml</DependentUpon>
     </Compile>
-    <Compile Include="Domain\DatPhongAggregate.cs" />
-    <Compile Include="Domain\DomainContracts.cs" />
-    <Compile Include="Domain\DomainExceptions.cs" />
-    <Compile Include="Domain\KhachHangPolymorphism.cs" />
-    <Compile Include="Observers\BookingObservers.cs" />
-    <Compile Include="Program.cs" />
+    <Compile Include="chienluoc\PricingStrategies.cs" />
+    <Compile Include="chienluoc\PaymentMethods.cs" />
+    <Compile Include="chienluoc\CheckoutAndCancelPolicies.cs" />
+    <Compile Include="sukien\AuditLogObserver.cs" />
+    <Compile Include="sukien\LoyaltyUpgradeObserver.cs" />
+    <Compile Include="nghiepvu\BookingService.cs" />
+    <Compile Include="nghiepvu\DatabaseResetService.cs" />
+    <Compile Include="truyvan\SmartStayQueries.cs" />
+    <Compile Include="truyvan\SmartStayQueryCatalog.cs" />
+    <Compile Include="baocao\HotelFolioAndExporters.cs" />
+    <Compile Include="kiemthu\SmartStayUnitTests.cs" />
+    <Compile Include="Main.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
-    <Compile Include="Queries\SmartStayQueries.cs" />
-    <Compile Include="Queries\SmartStayQueryCatalog.cs" />
-    <Compile Include="Reporting\HotelFolioAndExporters.cs" />
-    <Compile Include="Services\BookingService.cs" />
-    <Compile Include="Services\DatabaseResetService.cs" />
-    <Compile Include="Strategies\CheckoutAndCancelPolicies.cs" />
-    <Compile Include="Strategies\PaymentMethods.cs" />
-    <Compile Include="Strategies\PricingStrategies.cs" />
-    <Compile Include="Testing\SmartStayUnitTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
@@ -80,6 +116,9 @@
       <Generator>MSLinqToSQLGenerator</Generator>
       <LastGenOutput>SmartStay.designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+    </None>
+    <None Include="Data\SmartStay.dbml.layout">
+      <DependentUpon>SmartStay.dbml</DependentUpon>
     </None>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
